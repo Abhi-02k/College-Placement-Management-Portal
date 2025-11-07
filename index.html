@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerChat - Student Company Finder</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-graduation-cap"></i> CareerChat</h1>
+                <p>Your AI-powered career advisor for finding the perfect companies to apply to</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <div class="bot-info">
+                        <div class="bot-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="bot-details">
+                            <h3>Career Assistant</h3>
+                            <span class="status online">Online</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot-message">
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <div class="message-bubble">
+                                <p>Hello! I'm your Career Assistant. I can help you find companies that match your profile and interests. Just tell me about yourself!</p>
+                                <p>💡 Try asking: "Which tech companies hire computer science students?" or "Show me companies in my area"</p>
+                            </div>
+                            <span class="message-time">Just now</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-container">
+                    <div class="input-group">
+                        <input type="text" id="messageInput" placeholder="Ask me about companies you can apply to..." autocomplete="off">
+                        <button id="sendButton" class="send-button">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="quick-action" data-query="tech companies for students">
+                            <i class="fas fa-laptop-code"></i>
+                            Tech Companies
+                        </button>
+                        <button class="quick-action" data-query="internship opportunities">
+                            <i class="fas fa-briefcase"></i>
+                            Internships
+                        </button>
+                        <button class="quick-action" data-query="entry level positions">
+                            <i class="fas fa-user-graduate"></i>
+                            Entry Level
+                        </button>
+                        <button class="quick-action" data-query="remote work opportunities">
+                            <i class="fas fa-home"></i>
+                            Remote Work
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <div class="filters-section">
+                    <h3><i class="fas fa-filter"></i> Filters</h3>
+                    <div class="filter-group">
+                        <label for="industryFilter">Industry</label>
+                        <select id="industryFilter">
+                            <option value="">All Industries</option>
+                            <option value="technology">Technology</option>
+                            <option value="finance">Finance</option>
+                            <option value="healthcare">Healthcare</option>
+                            <option value="education">Education</option>
+                            <option value="consulting">Consulting</option>
+                            <option value="marketing">Marketing</option>
+                            <option value="engineering">Engineering</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="locationFilter">Location</label>
+                        <select id="locationFilter">
+                            <option value="">All Locations</option>
+                            <option value="remote">Remote</option>
+                            <option value="new-york">New York</option>
+                            <option value="san-francisco">San Francisco</option>
+                            <option value="los-angeles">Los Angeles</option>
+                            <option value="chicago">Chicago</option>
+                            <option value="boston">Boston</option>
+                            <option value="austin">Austin</option>
+                            <option value="seattle">Seattle</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="experienceFilter">Experience Level</label>
+                        <select id="experienceFilter">
+                            <option value="">Any Level</option>
+                            <option value="internship">Internship</option>
+                            <option value="entry-level">Entry Level</option>
+                            <option value="mid-level">Mid Level</option>
+                            <option value="senior">Senior</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="stats-section">
+                    <h3><i class="fas fa-chart-bar"></i> Stats</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Companies Found</span>
+                        <span class="stat-value" id="companiesCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Active Filters</span>
+                        <span class="stat-value" id="activeFilters">0</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="companies.js"></script>
+    <script src="chatbot.js"></script>
+</body>
+</html>
